@@ -1,32 +1,41 @@
-# Foundry-speech 🎙️
+# Foundry-speech
 
-Proyecto interactivo para procesamiento de voz utilizando **Azure Cognitive Services Speech SDK** y **FFmpeg** en Node.js.
+Proyecto de procesamiento y reconocimiento de voz desarrollado con Node.js, Microsoft Azure Cognitive Services (Speech SDK) y FFmpeg.
 
-## 🚀 Características
+## Descripcion
 
-- **Síntesis de voz (Text to Speech - TTS)**: Genera archivos de audio WAV a partir de texto (`genera-wav.js`).
-- **Transcripción de archivos de audio (Speech to Text - STT)**: Lee archivos WAV y transcribe el audio a texto continuo (`leer-wav.js`).
-- **Reconocimiento en tiempo real**: Captura audio del micrófono usando FFmpeg (DirectShow) y transcribe el habla en directo (`deteccion.js`).
-- **Evaluación de pronunciación en inglés**: Evalúa precisión, fluidez, completitud y fonemas de palabras en inglés (`pronunciacion.js`).
+El proyecto contiene un conjunto de herramientas para interactuar con los servicios de inteligencia artificial de voz de Azure:
 
-## 📋 Requisitos
+1. **Sintesis de voz (Text-to-Speech)**: Convierte cadenas de texto en archivos de audio con formato WAV.
+2. **Transcripcion de audio (Speech-to-Text)**: Lee y transcribe el contenido hablado de un archivo de audio WAV.
+3. **Deteccion en tiempo real**: Captura el flujo de audio del microfono mediante FFmpeg y realiza transcripcion continua en vivo.
+4. **Evaluacion de pronunciacion**: Compara la pronunciacion del usuario en ingles contra una palabra de referencia, calificando precision, fluidez, completitud y fonemas.
 
-- [Node.js](https://nodejs.org/) v18 o superior.
-- [FFmpeg](https://ffmpeg.org/) instalado y disponible en el PATH del sistema.
-- Micrófono configurado (por ejemplo, `Varios micrófonos (Realtek(R) Audio)`).
-- Cuenta y recurso activo de Azure Cognitive Services / Azure Foundry Speech.
+## Requisitos del sistema
 
-## ⚙️ Instalación y Configuración
+- Node.js (version 18 o superior)
+- FFmpeg instalado y agregado a las variables de entorno del sistema (PATH)
+- Microfono compatible configurado en Windows (DirectShow)
+- Clave y Endpoint de Azure Cognitive Services / Azure AI Foundry
 
-1. **Instalar dependencias**:
+## Estructura del proyecto
+
+- `genera-wav.js`: Genera el archivo `salida.wav` a partir de un texto predeterminado utilizando voces neurales.
+- `leer-wav.js`: Procesa un archivo de audio local (`salida.wav`) y muestra la transcripcion del texto en consola.
+- `deteccion.js`: Captura audio en tiempo real desde el microfono utilizando FFmpeg y transcribe el habla de forma continua.
+- `pronunciacion.js`: Flujo interactivo que evalua la pronunciacion en ingles de un listado de palabras con reporte de metricas.
+- `.env.example`: Plantilla de variables de entorno requeridas para conectar los servicios.
+
+## Configuracion
+
+1. Instalar las dependencias del proyecto:
    ```bash
    npm install
    ```
 
-2. **Configurar variables de entorno**:
-   Copia el archivo `.env.example` como `.env` y completa tus credenciales:
+2. Crear un archivo `.env` en la raiz del proyecto basado en `.env.example`:
    ```env
-   SPEECH_KEY=tu_azure_speech_key
+   SPEECH_KEY=tu_clave_de_azure
    SPEECH_ENDPOINT=https://tu-recurso.cognitiveservices.azure.com/
    SPEECH_VOICE=es-VE-PaolaNeural
    SPEECH_LANGUAGE=es-ES
@@ -34,11 +43,20 @@ Proyecto interactivo para procesamiento de voz utilizando **Azure Cognitive Serv
    PA_LANGUAGE=en-US
    ```
 
-## 💻 Uso de Scripts
+## Ejecucion
 
-| Comando | Script | Descripción |
-|---|---|---|
-| `npm run generate` | `genera-wav.js` | Genera `salida.wav` a partir de texto |
-| `npm run transcribe` | `leer-wav.js` | Transcribe `salida.wav` a texto |
-| `npm run detect` | `deteccion.js` | Detección de voz en vivo por micrófono |
-| `npm run assess` | `pronunciacion.js` | Evaluación interactiva de pronunciación |
+Para ejecutar cada modulo de forma directa:
+
+```bash
+# Generar audio a partir de texto
+node genera-wav.js
+
+# Transcribir archivo de audio
+node leer-wav.js
+
+# Reconocimiento de voz continuo en tiempo real
+node deteccion.js
+
+# Evaluacion de pronunciacion en ingles
+node pronunciacion.js
+```
